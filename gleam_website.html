@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gleam — Premium Cleaning Services, Kingston</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{
+  --navy:#0d1f4e;
+  --gold:#c9a84c;
+  --white:#ffffff;
+  --offwhite:#f7f8fc;
+  --light:#eef0f7;
+  --gray:#5a6a8a;
+  --dark:#080f24;
+}
+body{font-family:'Inter',sans-serif;background:var(--offwhite);color:var(--navy);overflow-x:hidden}
+
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(8,15,36,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:36px;height:36px}
+.nav-logo-text{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--white);letter-spacing:2px;text-transform:uppercase}
+.nav-logo-sub{font-size:8px;color:#8fa3d4;letter-spacing:0.2em;text-transform:uppercase;display:block;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{color:#8fa3d4;text-decoration:none;font-size:13px;font-weight:400;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--dark);padding:10px 24px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+/* ── HERO ── */
+#home{min-height:100vh;background:var(--dark);display:flex;align-items:center;padding:0 6%;position:relative;overflow:hidden}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
+.hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(13,31,78,0.6) 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:6px 16px;margin-bottom:32px}
+.hero-badge span{font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:500}
+.hero-badge i{font-size:12px;color:var(--gold)}
+.hero-title{font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:var(--white);line-height:1.05;letter-spacing:-1px;margin-bottom:8px}
+.hero-title span{color:var(--gold)}
+.hero-title em{font-style:italic;font-weight:600;color:rgba(255,255,255,0.5)}
+.hero-sub{font-size:17px;color:#8fa3d4;font-weight:300;line-height:1.8;margin:24px 0 40px;max-width:520px}
+.hero-btns{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--dark);padding:16px 36px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:opacity 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{opacity:0.85}
+.btn-outline{background:transparent;color:var(--white);padding:16px 36px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,0.2);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{position:absolute;bottom:60px;right:6%;display:flex;gap:48px;z-index:2}
+.stat{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--gold);line-height:1}
+.stat-label{font-size:11px;color:#8fa3d4;letter-spacing:0.1em;text-transform:uppercase;margin-top:4px}
+
+/* ── TICKER ── */
+.ticker{background:var(--gold);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:0;animation:ticker 20s linear infinite}
+.ticker-item{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--dark);letter-spacing:0.1em;text-transform:uppercase;padding:0 40px}
+.ticker-item i{font-size:10px;margin-right:8px;vertical-align:middle}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SECTIONS SHARED ── */
+section{padding:100px 6%}
+.section-tag{display:inline-block;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;padding:6px 14px;border:1px solid rgba(201,168,76,0.3);border-radius:20px}
+.section-title{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--navy);line-height:1.1;margin-bottom:16px}
+.section-title span{color:var(--gold)}
+.section-sub{font-size:16px;color:var(--gray);line-height:1.8;max-width:560px}
+
+/* ── SERVICES ── */
+#services{background:var(--dark)}
+#services .section-title{color:var(--white)}
+#services .section-sub{color:#8fa3d4}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+.svc-card{background:#0f1e3d;padding:40px 32px;transition:background 0.3s;cursor:default;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-card:hover{background:#132258}
+.svc-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(201,168,76,0.1);line-height:1;margin-bottom:16px}
+.svc-icon{font-size:28px;color:var(--gold);margin-bottom:16px;display:block}
+.svc-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:10px}
+.svc-desc{font-size:13px;color:#8fa3d4;line-height:1.8}
+.svc-price{display:inline-block;margin-top:20px;font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid rgba(201,168,76,0.4);padding-bottom:2px}
+
+/* ── WHY US ── */
+#about{background:var(--offwhite)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+.about-img-block{position:relative}
+.about-img-card{background:var(--dark);border-radius:16px;padding:48px;position:relative;overflow:hidden}
+.about-img-card::after{content:'"';font-family:'Syne',sans-serif;font-size:200px;color:rgba(201,168,76,0.06);position:absolute;top:-20px;right:10px;line-height:1}
+.about-quote{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--white);line-height:1.5;position:relative;z-index:1}
+.about-quote span{color:var(--gold)}
+.about-author{margin-top:24px;font-size:12px;color:#8fa3d4;letter-spacing:0.1em;text-transform:uppercase;position:relative;z-index:1}
+.about-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);border-radius:50%;width:100px;height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.about-badge-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--dark);line-height:1}
+.about-badge-txt{font-size:8px;color:var(--dark);font-weight:600;letter-spacing:0.05em;text-align:center}
+.why-list{display:flex;flex-direction:column;gap:24px;margin-top:16px}
+.why-item{display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--white);border-radius:12px;border:1px solid var(--light);transition:border-color 0.2s}
+.why-item:hover{border-color:var(--gold)}
+.why-icon{width:48px;height:48px;border-radius:10px;background:rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.why-icon i{font-size:22px;color:var(--gold)}
+.why-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.why-desc{font-size:13px;color:var(--gray);line-height:1.7}
+
+/* ── PROCESS ── */
+#process{background:var(--navy)}
+#process .section-title{color:var(--white)}
+#process .section-sub{color:#8fa3d4}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative}
+.process-steps::before{content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:1px;background:rgba(201,168,76,0.2)}
+.step{text-align:center;padding:0 20px}
+.step-num{width:72px;height:72px;border-radius:50%;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold);position:relative;z-index:1}
+.step-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px}
+.step-desc{font-size:12px;color:#8fa3d4;line-height:1.7}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--offwhite)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.review-card{background:var(--white);border-radius:16px;padding:32px;border:1px solid var(--light);transition:border-color 0.2s;position:relative}
+.review-card:hover{border-color:var(--gold)}
+.review-stars{display:flex;gap:4px;margin-bottom:16px}
+.review-stars i{font-size:14px;color:var(--gold)}
+.review-text{font-size:14px;color:var(--gray);line-height:1.8;margin-bottom:20px;font-style:italic}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--white)}
+.review-name{font-size:13px;font-weight:600;color:var(--navy)}
+.review-role{font-size:11px;color:var(--gray)}
+.review-quote{position:absolute;top:24px;right:24px;font-size:48px;color:rgba(201,168,76,0.1);font-family:'Syne',sans-serif;font-weight:800;line-height:1}
+
+/* ── PRICING ── */
+#pricing{background:var(--dark)}
+#pricing .section-title{color:var(--white)}
+#pricing .section-sub{color:#8fa3d4}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.price-card{background:#0f1e3d;border-radius:16px;padding:40px 32px;border:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden}
+.price-card.featured{border-color:var(--gold);background:#132258}
+.price-tag-featured{position:absolute;top:0;right:0;background:var(--gold);color:var(--dark);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:6px 16px;border-radius:0 16px 0 10px}
+.price-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#8fa3d4;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px}
+.price-amount{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--white);line-height:1;margin-bottom:4px}
+.price-amount span{font-size:18px;font-weight:400;color:#8fa3d4}
+.price-period{font-size:12px;color:#8fa3d4;margin-bottom:28px}
+.price-divider{height:1px;background:rgba(255,255,255,0.06);margin-bottom:28px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.price-features li{display:flex;align-items:center;gap:10px;font-size:13px;color:#c2cde8}
+.price-features li i{font-size:14px;color:var(--gold)}
+.price-btn{display:block;text-align:center;padding:14px;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:opacity 0.2s}
+.price-btn-gold{background:var(--gold);color:var(--dark)}
+.price-btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2)}
+.price-btn:hover{opacity:0.85}
+
+/* ── CONTACT ── */
+#contact{background:var(--offwhite)}
+.contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;align-items:center;gap:16px;padding:20px 24px;background:var(--white);border-radius:12px;border:1px solid var(--light)}
+.contact-item-icon{width:44px;height:44px;border-radius:10px;background:rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item-icon i{font-size:20px;color:var(--gold)}
+.contact-item-label{font-size:11px;color:var(--gray);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px}
+.contact-item-value{font-size:14px;font-weight:600;color:var(--navy)}
+.contact-form{background:var(--white);border-radius:16px;padding:40px;border:1px solid var(--light)}
+.form-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-group label{font-size:11px;font-weight:600;color:var(--navy);letter-spacing:0.08em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{padding:12px 16px;border:1px solid var(--light);border-radius:8px;font-size:14px;color:var(--navy);font-family:'Inter',sans-serif;background:var(--offwhite);outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{width:100%;padding:16px;background:var(--navy);color:var(--white);border:none;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.form-submit:hover{background:var(--gold);color:var(--dark)}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:60px 6% 32px;border-top:1px solid rgba(201,168,76,0.1)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--white);letter-spacing:2px;text-transform:uppercase}
+.footer-desc{font-size:13px;color:#8fa3d4;line-height:1.8;margin-bottom:20px;max-width:260px}
+.footer-socials{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:#8fa3d4;text-decoration:none;transition:all 0.2s;font-size:16px}
+.social-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.footer-col-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:#8fa3d4;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:28px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:#5a6a8a}
+.footer-copy span{color:var(--gold)}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .hero-title{font-size:42px}
+  .services-grid,.reviews-grid,.pricing-grid{grid-template-columns:1fr}
+  .about-grid,.contact-wrapper,.footer-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:32px}
+  .process-steps::before{display:none}
+  .hero-stats{position:static;margin-top:48px;justify-content:flex-start}
+  .form-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 52 52" fill="none">
+      <circle cx="26" cy="26" r="25" stroke="#c9a84c" stroke-width="0.8"/>
+      <circle cx="26" cy="26" r="21" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+      <polygon points="26,10 28.5,23.5 26,26 23.5,23.5" fill="#c9a84c" opacity="0.9"/>
+      <polygon points="26,42 28.5,28.5 26,26 23.5,28.5" fill="#c9a84c" opacity="0.5"/>
+      <polygon points="10,26 23.5,28.5 26,26 23.5,23.5" fill="#c9a84c" opacity="0.5"/>
+      <polygon points="42,26 28.5,23.5 26,26 28.5,28.5" fill="#c9a84c" opacity="0.9"/>
+      <circle cx="26" cy="26" r="3" fill="#c9a84c"/>
+      <circle cx="26" cy="26" r="1.5" fill="#0d1f4e"/>
+    </svg>
+    <div>
+      <span class="nav-logo-text">Gleam</span>
+      <span class="nav-logo-sub">Cleaning Services</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">How it works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="ti ti-map-pin"></i><span>Now serving Kingston, Ontario</span></div>
+    <h1 class="hero-title">Dirty spaces<br>are our<br><span>obsession.</span></h1>
+    <p class="hero-sub">We don't just clean — we transform. Gleam delivers premium cleaning for homes and Airbnb properties, so every space looks its absolute best.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><i class="ti ti-sparkles"></i>Get a free quote</a>
+      <a href="#services" class="btn-outline"><i class="ti ti-arrow-right"></i>Our services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Rated service</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+    <div class="stat"><div class="stat-num">48h</div><div class="stat-label">Response time</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><i class="ti ti-star"></i>Airbnb Turnover</span>
+    <span class="ticker-item"><i class="ti ti-home"></i>Household Cleaning</span>
+    <span class="ticker-item"><i class="ti ti-sparkles"></i>Deep Cleaning</span>
+    <span class="ticker-item"><i class="ti ti-door"></i>Move In / Move Out</span>
+    <span class="ticker-item"><i class="ti ti-shield-check"></i>Fully Insured</span>
+    <span class="ticker-item"><i class="ti ti-leaf"></i>Eco-Friendly</span>
+    <span class="ticker-item"><i class="ti ti-clock"></i>Always On Time</span>
+    <span class="ticker-item"><i class="ti ti-star"></i>Airbnb Turnover</span>
+    <span class="ticker-item"><i class="ti ti-home"></i>Household Cleaning</span>
+    <span class="ticker-item"><i class="ti ti-sparkles"></i>Deep Cleaning</span>
+    <span class="ticker-item"><i class="ti ti-door"></i>Move In / Move Out</span>
+    <span class="ticker-item"><i class="ti ti-shield-check"></i>Fully Insured</span>
+    <span class="ticker-item"><i class="ti ti-leaf"></i>Eco-Friendly</span>
+    <span class="ticker-item"><i class="ti ti-clock"></i>Always On Time</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What we do</div>
+  <h2 class="section-title">Services that<br><span>speak for themselves</span></h2>
+  <p class="section-sub">Every service is delivered with precision, care, and a standard that keeps our clients coming back.</p>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <i class="ti ti-building svc-icon"></i>
+      <div class="svc-title">Airbnb Turnover</div>
+      <p class="svc-desc">Fast, thorough turnovers between guests. We make your listing shine so every guest walks into a 5-star experience — every single time.</p>
+      <span class="svc-price">Most popular</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <i class="ti ti-home svc-icon"></i>
+      <div class="svc-title">Household Cleaning</div>
+      <p class="svc-desc">Regular home cleaning on your schedule — weekly, biweekly, or monthly. We treat your home like our own, with attention to every corner.</p>
+      <span class="svc-price">From $80</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <i class="ti ti-sparkles svc-icon"></i>
+      <div class="svc-title">Deep Clean</div>
+      <p class="svc-desc">A top-to-bottom overhaul that tackles the hidden grime. Perfect for seasonal cleans, post-renovation, or first-time clients.</p>
+      <span class="svc-price">From $149</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">04</div>
+      <i class="ti ti-door svc-icon"></i>
+      <div class="svc-title">Move In / Move Out</div>
+      <p class="svc-desc">Moving is stressful enough. Let us handle the cleaning so you can focus on the move — we'll leave the space spotless for whoever comes next.</p>
+      <span class="svc-price">From $120</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">05</div>
+      <i class="ti ti-building-community svc-icon"></i>
+      <div class="svc-title">Commercial Spaces</div>
+      <p class="svc-desc">Offices, studios, and small commercial spaces kept clean and professional. A clean workspace is a productive workspace.</p>
+      <span class="svc-price">Custom quote</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">06</div>
+      <i class="ti ti-calendar svc-icon"></i>
+      <div class="svc-title">Recurring Plans</div>
+      <p class="svc-desc">Set it and forget it. Subscribe to a regular cleaning plan and enjoy a consistently gleaming home without ever having to think about it.</p>
+      <span class="svc-price">Save up to 20%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section id="about">
+  <div class="section-tag">Why Gleam</div>
+  <h2 class="section-title">We're not just cleaners.<br><span>We're detail obsessed.</span></h2>
+  <div class="about-grid">
+    <div class="about-img-block">
+      <div class="about-img-card">
+        <div class="about-quote">
+          "A clean space isn't a luxury —<br>it's a <span>standard.</span><br>We hold ourselves to it."
+        </div>
+        <div class="about-author">— The Gleam Team, Kingston ON</div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">100%</div>
+        <div class="about-badge-txt">Satisfaction<br>Guarantee</div>
+      </div>
+    </div>
+    <div>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-icon"><i class="ti ti-clock"></i></div>
+          <div><div class="why-title">Always on time</div><div class="why-desc">We respect your schedule. Our team arrives when we say we will — no delays, no excuses.</div></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><i class="ti ti-shield-check"></i></div>
+          <div><div class="why-title">Fully insured & trusted</div><div class="why-desc">Your home and belongings are protected. We're fully insured so you never have to worry.</div></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><i class="ti ti-leaf"></i></div>
+          <div><div class="why-title">Eco-friendly products</div><div class="why-desc">Safe for your kids, your pets, and the planet. We use premium green cleaning solutions only.</div></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><i class="ti ti-star"></i></div>
+          <div><div class="why-title">5-star results, every time</div><div class="why-desc">We don't leave until the job is done right. Our standard is your 5-star review.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-title">Gleam in <span>4 easy steps</span></h2>
+  <p class="section-sub">Getting a sparkling clean space has never been simpler. Here's how it works from start to finish.</p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Get in touch</div>
+      <p class="step-desc">Call, WhatsApp, or DM us. Tell us about your space and what you need — we'll take it from there.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Free quote</div>
+      <p class="step-desc">We give you a clear, honest quote with no hidden fees. No surprises — just transparent pricing.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">We show up</div>
+      <p class="step-desc">Our team arrives on time, fully equipped, ready to deliver. You don't need to lift a finger.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">You enjoy it</div>
+      <p class="step-desc">Walk into a spotless, fresh-smelling space and wonder why you didn't call us sooner.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag">Reviews</div>
+  <h2 class="section-title">Our clients <span>say it best</span></h2>
+  <p class="section-sub">Don't take our word for it. Here's what Kingston homeowners and Airbnb hosts are saying about Gleam.</p>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i></div>
+      <p class="review-text">"Ever since Gleam started doing our Airbnb turnovers, our guests consistently leave 5-star reviews mentioning how clean the place is. Worth every penny."</p>
+      <div class="review-author"><div class="review-avatar">SM</div><div><div class="review-name">Sarah M.</div><div class="review-role">Airbnb Superhost, Kingston</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i></div>
+      <p class="review-text">"The deep clean they did on my house before I moved in was incredible. They got into every corner and the place smelled amazing. Highly recommend!"</p>
+      <div class="review-author"><div class="review-avatar">JR</div><div><div class="review-name">James R.</div><div class="review-role">Homeowner, Kingston East</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars"><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i></div>
+      <p class="review-text">"Super reliable, always on time, and the results are consistently amazing. I've been on a biweekly plan for 3 months and I couldn't be happier."</p>
+      <div class="review-author"><div class="review-avatar">LP</div><div><div class="review-name">Lisa P.</div><div class="review-role">Regular Client, Downtown Kingston</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-title">Simple, <span>honest pricing</span></h2>
+  <p class="section-sub">No hidden fees. No surprises. Just fair prices for exceptional cleaning.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Essential</div>
+      <div class="price-amount">$80<span>/visit</span></div>
+      <div class="price-period">Standard household cleaning</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><i class="ti ti-check"></i>Kitchen & bathrooms</li>
+        <li><i class="ti ti-check"></i>Vacuuming & mopping</li>
+        <li><i class="ti ti-check"></i>Dusting all surfaces</li>
+        <li><i class="ti ti-check"></i>Trash removal</li>
+        <li><i class="ti ti-check"></i>Up to 2 bedrooms</li>
+      </ul>
+      <a href="#contact" class="price-btn price-btn-outline">Book now</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tag-featured">Most popular</div>
+      <div class="price-name">Premium</div>
+      <div class="price-amount">$149<span>/visit</span></div>
+      <div class="price-period">Deep clean or Airbnb turnover</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><i class="ti ti-check"></i>Everything in Essential</li>
+        <li><i class="ti ti-check"></i>Inside oven & fridge</li>
+        <li><i class="ti ti-check"></i>Window sills & tracks</li>
+        <li><i class="ti ti-check"></i>Baseboards & light fixtures</li>
+        <li><i class="ti ti-check"></i>Up to 4 bedrooms</li>
+        <li><i class="ti ti-check"></i>Linen change (Airbnb)</li>
+      </ul>
+      <a href="#contact" class="price-btn price-btn-gold">Book now</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Custom</div>
+      <div class="price-amount">Let's<span> talk</span></div>
+      <div class="price-period">Commercial & recurring plans</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><i class="ti ti-check"></i>Office & commercial spaces</li>
+        <li><i class="ti ti-check"></i>Recurring plan discounts</li>
+        <li><i class="ti ti-check"></i>Priority scheduling</li>
+        <li><i class="ti ti-check"></i>Dedicated cleaner</li>
+        <li><i class="ti ti-check"></i>Tailored to your needs</li>
+      </ul>
+      <a href="#contact" class="price-btn price-btn-outline">Get a quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Contact us</div>
+  <h2 class="section-title">Let's make your space<br><span>immaculate.</span></h2>
+  <p class="section-sub">Ready for a cleaner, fresher space? Reach out and we'll get back to you with a free, no-obligation quote.</p>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="ti ti-phone"></i></div>
+        <div><div class="contact-item-label">Call or WhatsApp</div><div class="contact-item-value">+1 343 422 4814</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="ti ti-message"></i></div>
+        <div><div class="contact-item-label">Send a DM</div><div class="contact-item-value">Instagram / Facebook</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="ti ti-map-pin"></i></div>
+        <div><div class="contact-item-label">Service area</div><div class="contact-item-value">Kingston, Ontario & surrounding areas</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon"><i class="ti ti-clock"></i></div>
+        <div><div class="contact-item-label">Hours</div><div class="contact-item-value">Mon – Sat, 8am – 7pm</div></div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:28px;margin-top:8px">
+        <p style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:8px">Free quote in 24 hours</p>
+        <p style="font-size:13px;color:#8fa3d4;line-height:1.7">Fill out the form or call us directly. We'll get back to you with a clear, honest price — no surprises.</p>
+        <a href="tel:+13434224814" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--gold);color:var(--dark);padding:12px 24px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none"><i class="ti ti-phone" style="font-size:15px"></i>Call now</a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Book your clean</div>
+      <div class="form-row">
+        <div class="form-group"><label>First name</label><input type="text" placeholder="Jane"></div>
+        <div class="form-group"><label>Last name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+1 (343) 000-0000"></div>
+      <div class="form-group"><label>Service needed</label>
+        <select>
+          <option>Airbnb Turnover</option>
+          <option>Household Cleaning</option>
+          <option>Deep Clean</option>
+          <option>Move In / Move Out</option>
+          <option>Commercial Space</option>
+          <option>Recurring Plan</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your space — size, location, any special requests..."></textarea></div>
+      <button class="form-submit"><i class="ti ti-send" style="font-size:16px"></i>Send my request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg width="32" height="32" viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="26" r="25" stroke="#c9a84c" stroke-width="0.8"/>
+          <polygon points="26,10 28.5,23.5 26,26 23.5,23.5" fill="#c9a84c" opacity="0.9"/>
+          <polygon points="26,42 28.5,28.5 26,26 23.5,28.5" fill="#c9a84c" opacity="0.5"/>
+          <polygon points="10,26 23.5,28.5 26,26 23.5,23.5" fill="#c9a84c" opacity="0.5"/>
+          <polygon points="42,26 28.5,23.5 26,26 28.5,28.5" fill="#c9a84c" opacity="0.9"/>
+          <circle cx="26" cy="26" r="3" fill="#c9a84c"/>
+          <circle cx="26" cy="26" r="1.5" fill="#0d1f4e"/>
+        </svg>
+        <span class="footer-logo-text">Gleam</span>
+      </div>
+      <p class="footer-desc">Premium cleaning services for homes and Airbnb properties across Kingston, Ontario. Dirty spaces are our obsession.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn"><i class="ti ti-brand-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="ti ti-brand-facebook"></i></a>
+        <a href="https://wa.me/13434224814" class="social-btn"><i class="ti ti-brand-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Airbnb Turnover</a></li>
+        <li><a href="#services">Household Cleaning</a></li>
+        <li><a href="#services">Deep Clean</a></li>
+        <li><a href="#services">Move In / Out</a></li>
+        <li><a href="#services">Commercial</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Gleam</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+13434224814">+1 343 422 4814</a></li>
+        <li><a href="https://wa.me/13434224814">WhatsApp us</a></li>
+        <li><a href="#contact">Book a clean</a></li>
+        <li><a href="#contact">Free quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Gleam Cleaning Services</span>. Kingston, Ontario. All rights reserved.</p>
+    <p class="footer-copy">Made with <span>♥</span> for a cleaner Kingston</p>
+  </div>
+</footer>
+
+</body>
+</html>
